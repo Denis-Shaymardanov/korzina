@@ -23,6 +23,7 @@ USER_AGENT = "KorzinaAramilPriceMonitor/1.0 (+https://github.com/Denis-Shaymarda
 CHIZHIK = "https://chizhik.club"
 MAX_SITEMAP_URLS = 3000
 MAX_PRODUCT_PAGES = 800
+SITEMAP_ERRORS = []
 
 
 def fetch(url: str, timeout: int = 20) -> bytes:
@@ -39,6 +40,7 @@ def discover_sitemaps() -> list[str]:
         robots = fetch(CHIZHIK + "/robots.txt").decode("utf-8", "replace")
         found.extend(re.findall(r"(?im)^sitemap:\s*(https?://\S+)", robots))
     except Exception as exc:
+        SITEMAP_ERRORS.append(f"robots.txt: {exc}")
         print(f"robots.txt unavailable: {exc}")
     if not found:
         found = [CHIZHIK + "/sitemap.xml"]
@@ -65,6 +67,7 @@ def sitemap_urls() -> list[str]:
                     if loc and urllib.parse.urlparse(loc).netloc.endswith("chizhik.club"):
                         urls.append(loc)
         except Exception as exc:
+            SITEMAP_ERRORS.append(f"{sitemap}: {exc}")
             print(f"Sitemap failed {sitemap}: {exc}")
     return list(dict.fromkeys(urls))[:MAX_SITEMAP_URLS]
 
@@ -174,9 +177,11 @@ def main():
 
     # Keep only newly collected public catalog records. Never retain stale values
     # as current prices if the source cannot be reached on a later run.
-    data["prices"] = list(records.values())
-    data["updated_at"] = captured if records else data.get("updated_at")
-    data["status"] = "catalog-data-available-unverified" if records else "source-unavailable-or-no-public-product-jsonld"
+    if records:
+        data["prices"] = list(records.values())
+        data["updated_at"] = captured
+    data["status"] = "catalog-data-available-unverified" if records else ("stale-catalog-data" if data.get("prices") else "source-unavailable-or-no-public-product-jsonld")
+    message = ("Собраны только публичные каталожные цены Чижика. Они не подтверждают цену в конкретном магазине Арамиля и не используются как цена на полке." if records else ("Источник не отдал публичный каталог: " + "; ".join(SITEMAP_ERRORS) if SITEMAP_ERRORS else "В публичном sitemap не найдено товарных страниц с Product/Offer JSON-LD."))
     data["collection"] = {
         "last_attempt_at": captured,
         "source": CHIZHIK + "/catalog/",
@@ -185,7 +190,7 @@ def main():
         "product_pages_checked": len(product_urls),
         "failures": failures,
         "store_price_verified": False,
-        "message": "Собраны только публичные каталожные цены Чижика. Они не подтверждают цену в конкретном магазине Арамиля и не используются как цена на полке."
+        "message": message
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {len(records)} public catalog records; failures={failures}")
