@@ -1,1 +1,11 @@
-{"updated_at":null,"status":"manual-entry-only","stores":[{"name":"Пятёрочка","address":"Рабочая, 104, Арамиль"},{"name":"Монетка","address":"Рабочая, 104, Арамиль"},{"name":"Чижик","address":"Щорса, 55а, Арамиль"}],"prices":[],"note":"No verified automatic price adapters. Enter prices manually in the app."}
+{
+  "updated_at": null,
+  "status": "manual-entry-only",
+  "stores": [
+    {"name":"Пятёрочка","address":"Рабочая, 104, Арамиль","price_source":"https://5ka.ru/catalog/","source_type":"online_catalog_requires_address"},
+    {"name":"Монетка","address":"Рабочая, 104, Арамиль","price_source":"https://monetka.ru/","source_type":"online_delivery_catalog_ekaterinburg_only"},
+    {"name":"Чижик","address":"Щорса, 55а, Арамиль","price_source":"https://chizhik.club/mobile/","source_type":"mobile_app_store_selection"}
+  ],
+  "prices": [],
+  "note": "No verified automatic store-specific price adapters. Online catalog prices are reference-only and must not be presented as confirmed shelf prices."
+}
