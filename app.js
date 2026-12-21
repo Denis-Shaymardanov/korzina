@@ -71,7 +71,7 @@ function renderPlan(){
 
 function parseCSV(text){
  const first=(text.split(/\r?\n/,1)[0]||"");
- const delimiter=[",",";","\\t"].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const delimiter=[",",";","\t"].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
  const rows=[];let row=[],cell="",quoted=false;
  for(let i=0;i<text.length;i++){
   const ch=text[i];
@@ -87,7 +87,7 @@ function parseCSV(text){
 function importCSVFile(file){
  const status=document.getElementById("importStatus");
  file.text().then(text=>{
-  const rows=parseCSV(text.replace(/^\\uFEFF/,""));
+  const rows=parseCSV(text.replace(/^\uFEFF/,""));
   if(rows.length<2)throw new Error("В файле нет строк с товарами.");
   const headers=rows[0].map(x=>x.trim().toLowerCase().replace(/[ё]/g,"е").replace(/[ _-]/g,""));
   const find=names=>headers.findIndex(h=>names.includes(h));
@@ -107,8 +107,8 @@ function importCSVFile(file){
    if(!Array.isArray(item.priceMeta))item.priceMeta=["unverified","unverified","unverified"];
    storeCols.forEach((col,i)=>{
     if(col<0)return;
-    const raw=(cells[col]||"").trim().replace(/\\s/g,"").replace(",",".");
-    if(raw===""||!/^\\d+(\\.\\d{1,2})?$/.test(raw))return;
+    const raw=(cells[col]||"").trim().replace(/\s/g,"").replace(",",".");
+    if(raw===""||!/^\d+(\\.\d{1,2})?$/.test(raw))return;
     item.prices[i]=raw;item.priceMeta[i]="imported_file";changed++;
    });
   });
@@ -120,8 +120,8 @@ document.getElementById("importFile").addEventListener("change",e=>{
  const file=e.target.files?.[0];if(file)importCSVFile(file);e.target.value="";
 });
 document.getElementById("downloadTemplate").addEventListener("click",()=>{
- const csv="товар;пятерочка;монетка;чижик\\r\\nМолоко 1 л;89.90;92.50;85.00\\r\\nХлеб;45;;39.90";
- const link=document.createElement("a");link.href="data:text/csv;charset=utf-8,\\uFEFF"+encodeURIComponent(csv);link.download="korzina-aramil-template.csv";link.click();
+ const csv="товар;пятерочка;монетка;чижик\r\nМолоко 1 л;89.90;92.50;85.00\r\nХлеб;45;;39.90";
+ const link=document.createElement("a");link.href="data:text/csv;charset=utf-8,\uFEFF"+encodeURIComponent(csv);link.download="korzina-aramil-template.csv";link.click();
 });
 \ndocument.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("productName"),name=input.value.trim();if(name){addItem(name);input.value="";input.focus()}});
 document.getElementById("clearBtn").addEventListener("click",()=>{if(confirm("Удалить все товары и цены?")){items=[];save()}});
