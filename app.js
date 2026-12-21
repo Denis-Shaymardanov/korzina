@@ -55,6 +55,11 @@ function renderPlan(){
   if(!candidates.length){missing.push(item.name);chosen.push({name:item.name,store:null,price:null});}
   else{const c=candidates[0];total+=Number(c.price);chosen.push({name:item.name,store:c.store,price:Number(c.price),index:c.index,source:item.priceMeta?.[c.index]||"unverified"})}
  });
+ const verifiedCount=chosen.filter(row=>row.store).length;
+ if(!verifiedCount){
+  root.append(make("p","muted","План покупки появится после подключения подтверждённых цен конкретных магазинов. Сейчас ни для одного товара такой цены нет."));
+  return;
+ }
  const summary=make("div","plan-summary");summary.append(make("span","", "Сумма по минимальным подтверждённым ценам"),make("strong","plan-total",money(total)));root.append(summary);
  const list=make("div","plan-list");
  chosen.forEach(row=>{const line=make("div","plan-line");line.append(make("span","plan-product",row.name),make("span","plan-choice",row.store?row.store.name+" · "+money(row.price)+" · "+({shelf_verified:"ценник проверен",store_app:"приложение магазина",online_delivery:"онлайн-доставка",unverified:"источник не проверен"}[row.source]||"источник не проверен"):"Нет цены"));list.append(line)});root.append(list);
