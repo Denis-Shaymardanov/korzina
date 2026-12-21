@@ -29,8 +29,11 @@ function render(){
   STORES.forEach((store,i)=>{const wrap=make("div","price-field"),label=make("label","",store.name),input=make("input");
    input.type="number";input.min="0";input.step="0.01";input.inputMode="decimal";input.placeholder="Цена ₽";input.value=item.prices[i]??"";input.setAttribute("aria-label",item.name+", "+store.name);
    input.disabled=true;input.placeholder="Нет автоцены";
-   const source=make("p","muted small",item.priceMeta[i]==="shelf_verified"?"Проверено по ценнику":item.priceMeta[i]==="store_app"?"Цена из приложения магазина":"Ожидает автоматического источника");
-   wrap.append(label,input,source);grid.append(wrap)});
+   const source=make("p","muted small",item.priceMeta[i]==="shelf_verified"?"Проверено по ценнику":item.priceMeta[i]==="store_app"?"Цена из приложения магазина":"Ожидает подтверждённого источника");
+   wrap.append(label,input,source);
+   const indicative=(automaticData.prices||[]).find(record=>record.store_id===store.id&&record.price_type==="online_catalog"&&(record.product_name||"").trim().toLocaleLowerCase("ru")===item.name.trim().toLocaleLowerCase("ru"));
+   if(indicative){const hint=make("p","catalog-hint","Каталог: "+money(Number(indicative.price))+" · не подтверждено для магазина");wrap.append(hint)}
+   grid.append(wrap)});
   el.append(grid);root.append(el);
  });
  renderStores();renderPlan();
@@ -85,7 +88,10 @@ async function loadAutomaticPrices(){
     item.prices[index]=String(record.price);item.priceMeta[index]=record.price_type;
    });
   });
-  automaticLoadMessage=automaticData.status==="active"?"Автоматические цены обновлены.": "Автоматические источники для этих магазинов пока не подключены.";
+  const count=Number(automaticData.collection?.records_collected||0);
+  automaticLoadMessage=count
+   ? "Автоматически загружено "+count+" каталожных цен Чижика. Они справочные и не считаются ценами на полке."
+   : "Автоматическая загрузка выполняется по расписанию. Подтверждённых цен выбранных магазинов пока нет.";
  }catch(error){automaticLoadMessage="Не удалось обновить автоматические цены: "+error.message}
  const status=document.getElementById("autoPriceStatus");if(status)status.textContent=automaticLoadMessage;
  persist();render();
