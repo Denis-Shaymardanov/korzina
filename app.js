@@ -38,7 +38,8 @@ function render(){
  });
  renderStores();renderPlan();
 }
-function totalsByStore(){return STORES.map((store,i)=>{let sum=0,count=0;items.forEach(item=>{const v=item.prices?.[i];if(validPrice(v)){sum+=Number(v);count++}});return{...store,sum,count,index:i}})}
+function isVerifiedPrice(item,index){return ["shelf_verified","store_app"].includes(item.priceMeta?.[index])&&validPrice(item.prices?.[index])}
+function totalsByStore(){return STORES.map((store,i)=>{let sum=0,count=0;items.forEach(item=>{const v=item.prices?.[i];if(isVerifiedPrice(item,i)){sum+=Number(v);count++}});return{...store,sum,count,index:i}})}
 function renderStores(){
  const root=document.getElementById("stores");root.innerHTML="";
  const totals=totalsByStore(),complete=items.length?totals.filter(x=>x.count===items.length):[],best=complete.length?Math.min(...complete.map(x=>x.sum)):null;
@@ -50,11 +51,11 @@ function renderPlan(){
  const root=document.getElementById("plan");root.innerHTML="";
  if(!items.length){root.append(make("p","muted","Добавьте товары и внесите хотя бы одну цену — здесь появится план покупки."));return}
  const chosen=[],missing=[];let total=0;
- items.forEach(item=>{const candidates=STORES.map((s,i)=>({store:s,index:i,price:item.prices?.[i]})).filter(x=>validPrice(x.price)).sort((a,b)=>Number(a.price)-Number(b.price));
+ items.forEach(item=>{const candidates=STORES.map((s,i)=>({store:s,index:i,price:item.prices?.[i]})).filter(x=>isVerifiedPrice(item,x.index)).sort((a,b)=>Number(a.price)-Number(b.price));
   if(!candidates.length){missing.push(item.name);chosen.push({name:item.name,store:null,price:null});}
   else{const c=candidates[0];total+=Number(c.price);chosen.push({name:item.name,store:c.store,price:Number(c.price),index:c.index,source:item.priceMeta?.[c.index]||"unverified"})}
  });
- const summary=make("div","plan-summary");summary.append(make("span","", "Сумма по минимальным введённым ценам"),make("strong","plan-total",money(total)));root.append(summary);
+ const summary=make("div","plan-summary");summary.append(make("span","", "Сумма по минимальным подтверждённым ценам"),make("strong","plan-total",money(total)));root.append(summary);
  const list=make("div","plan-list");
  chosen.forEach(row=>{const line=make("div","plan-line");line.append(make("span","plan-product",row.name),make("span","plan-choice",row.store?row.store.name+" · "+money(row.price)+" · "+({shelf_verified:"ценник проверен",store_app:"приложение магазина",online_delivery:"онлайн-доставка",unverified:"источник не проверен"}[row.source]||"источник не проверен"):"Нет цены"));list.append(line)});root.append(list);
  const selected=[...new Set(chosen.filter(x=>x.store).map(x=>x.index))].sort((a,b)=>a-b);
