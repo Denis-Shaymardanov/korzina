@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "updated_at": null,
-  "status": "automation-pending",
+  "status": "scheduled-public-catalog-collection",
   "price_record_schema": {
     "product_name": "string",
     "store_id": "pyaterochka | monetka | chizhik",
     "price": "number",
     "currency": "RUB",
-    "price_type": "shelf_verified | store_app | online_delivery | unverified",
+    "price_type": "shelf_verified | store_app | online_delivery | online_catalog | unverified",
     "source_url": "string | null",
     "captured_at": "ISO-8601 timestamp | null",
     "store_address": "string",
@@ -43,7 +43,14 @@
     }
   ],
   "prices": [],
-  "note": "No verified automatic store-specific price adapters are configured yet. Monetka app lists Aramil as a delivery city and advertises store prices, but a price tied to Рабочая, 104 has not been verified. Do not populate with delivery prices or infer shelf prices.",
+  "note": "Scheduled public catalog collection is being installed for Chizhik. Public catalog records are indicative only, not verified prices for the Aramil shelf. Pyaterochka and Monetka store-specific adapters are not connected yet.",
   "research_checked_at": "2026-12-21",
-  "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price."
+  "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price.",
+  "collection_config": {
+    "workflow": ".github/workflows/refresh-prices.yml",
+    "schedule": "Every 6 hours (UTC)",
+    "source": "https://chizhik.club/catalog/",
+    "mode": "public product pages only",
+    "store_price_verified": false
+  }
 }
