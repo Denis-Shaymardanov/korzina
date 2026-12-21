@@ -1,11 +1,25 @@
 {
+  "schema_version": 2,
   "updated_at": null,
   "status": "manual-entry-only",
+  "price_record_schema": {
+    "product_name": "string",
+    "store_id": "pyaterochka | monetka | chizhik",
+    "price": "number",
+    "currency": "RUB",
+    "price_type": "shelf_verified | store_app | online_delivery | unverified",
+    "source_url": "string | null",
+    "captured_at": "ISO-8601 timestamp | null",
+    "store_address": "string",
+    "store_verified": "boolean",
+    "availability": "in_stock | out_of_stock | unknown",
+    "notes": "string | null"
+  },
   "stores": [
-    {"name":"Пятёрочка","address":"Рабочая, 104, Арамиль","price_source":"https://5ka.ru/catalog/","source_type":"online_catalog_requires_address"},
-    {"name":"Монетка","address":"Рабочая, 104, Арамиль","price_source":"https://monetka.ru/","source_type":"online_delivery_catalog_ekaterinburg_only"},
-    {"name":"Чижик","address":"Щорса, 55а, Арамиль","price_source":"https://chizhik.club/mobile/","source_type":"mobile_app_store_selection"}
+    {"id":"pyaterochka","name":"Пятёрочка","address":"Рабочая, 104, Арамиль","price_source":"https://5ka.ru/catalog/","source_type":"online_catalog_requires_address"},
+    {"id":"monetka","name":"Монетка","address":"Рабочая, 104, Арамиль","price_source":"https://monetka.ru/","source_type":"online_delivery_catalog_ekaterinburg_only"},
+    {"id":"chizhik","name":"Чижик","address":"Щорса, 55а, Арамиль","price_source":"https://chizhik.club/mobile/","source_type":"official_app_store_selection"}
   ],
   "prices": [],
-  "note": "No verified automatic store-specific price adapters. Online catalog prices are reference-only and must not be presented as confirmed shelf prices."
+  "note": "No verified automatic store-specific price adapters are configured. Every price must retain its source and capture time. Online delivery prices must never be labelled as confirmed shelf prices."
 }
