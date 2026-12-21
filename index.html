@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b50"><meta name="description" content="Сравнение стоимости продуктовой корзины в магазинах Арамиля">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<title>Корзина Арамиль</title>
+</head>
+<body>
+<header><div class="wrap"><p class="eyebrow">ПОКУПКИ РЯДОМ</p><h1>Корзина Арамиль</h1><p class="sub">Сравните стоимость своего списка в трёх магазинах.</p></div></header>
+<main class="wrap">
+<section class="notice"><strong>Прототип:</strong> введите цены с ценников или из приложений магазинов. Цены не загружаются автоматически и не являются подтверждёнными.</section>
+<section class="panel"><div class="section-head"><div><h2>Моя корзина</h2><p class="muted">Добавьте товары и укажите цену за штуку/упаковку.</p></div><button id="clearBtn" class="quiet">Очистить</button></div>
+<form id="addForm" class="add-form"><input id="productName" placeholder="Например, молоко 1 л" required maxlength="70"><button class="primary" type="submit">Добавить</button></form>
+<div id="items" class="items"></div>
+</section>
+<section class="panel"><h2>Сравнение магазинов</h2><p class="muted">Введите цену каждого товара. Пустая цена не учитывается; итог отмечается как неполный.</p><div id="stores" class="stores"></div></section>
+<section class="panel"><h2>Адреса магазинов</h2><div class="store-address"><b>Пятёрочка</b><span>Рабочая, 104</span></div><div class="store-address"><b>Монетка</b><span>Рабочая, 104</span></div><div class="store-address"><b>Чижик</b><span>Щорса, 55а</span></div><p class="muted small">Все адреса — Арамиль. Перед поездкой проверьте актуальность адреса и режим работы.</p></section>
+</main><footer class="wrap">Данные хранятся в этом браузере на вашем устройстве.</footer>
+<script src="./app.js"></script>
+</body></html>
