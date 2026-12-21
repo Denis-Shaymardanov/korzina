@@ -6,7 +6,7 @@
 <title>Корзина Арамиль</title></head>
 <body><header><div class="wrap"><p class="eyebrow">ПОКУПКИ РЯДОМ</p><h1>Корзина Арамиль</h1><p class="sub">Сравните стоимость своего списка в трёх магазинах.</p></div></header>
 <main class="wrap">
-<section class="notice"><strong>Автоматические цены:</strong> подключение источников находится в работе. Приложение не будет подставлять вымышленные значения или выдавать цены доставки за цены на полке.</section>
+<section class="notice"><strong>Автоматическая загрузка настроена.</strong> Первый запрос к каталогу Чижика получил HTTP 403, поэтому цены пока не загружены. Сборщик повторяет проверку по расписанию; неподтверждённые цены не попадут в сравнение.</section>
 <section class="panel"><div class="section-head"><div><h2>Моя корзина</h2><p class="muted">Добавьте товары. Цены появятся автоматически после подключения подтверждённых источников для магазинов.</p></div><button id="clearBtn" class="quiet">Очистить</button></div>
 <form id="addForm" class="add-form"><input id="productName" placeholder="Например, молоко 1 л" required maxlength="70"><button class="primary" type="submit">Добавить</button></form><p id="autoPriceStatus" class="muted small" aria-live="polite">Загрузка автоматических цен…</p><div id="items" class="items"></div></section>
 <section class="panel"><h2>Сравнение магазинов</h2><p class="muted">Пустые цены не учитываются. Для честного сравнения полной корзины нужны цены на все товары.</p><div id="stores" class="stores"></div></section>
