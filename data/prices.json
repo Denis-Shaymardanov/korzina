@@ -28,7 +28,9 @@
       "name": "Монетка",
       "address": "Рабочая, 104, Арамиль",
       "price_source": "https://monetka.ru/",
-      "source_type": "online_delivery_catalog_ekaterinburg_only"
+      "source_type": "official_app_city_delivery_aramil_store_mapping_unverified",
+      "official_app": "https://play.google.com/store/apps/details?id=ru.mntk.dostavka.prod",
+      "automation_status": "candidate_source_city_supported_but_specific_store_price_not_verified"
     },
     {
       "id": "chizhik",
@@ -41,7 +43,7 @@
     }
   ],
   "prices": [],
-  "note": "No verified automatic store-specific price adapters are configured yet. Do not populate with delivery prices or infer shelf prices.",
+  "note": "No verified automatic store-specific price adapters are configured yet. Monetka app lists Aramil as a delivery city and advertises store prices, but a price tied to Рабочая, 104 has not been verified. Do not populate with delivery prices or infer shelf prices.",
   "research_checked_at": "2026-12-21",
   "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price."
 }
