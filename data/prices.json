@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "updated_at": null,
-  "status": "source-blocked-403",
+  "status": "audit-blocked-no-verified-store-prices",
   "price_record_schema": {
     "product_name": "string",
     "store_id": "pyaterochka | monetka | chizhik",
@@ -43,7 +43,7 @@
     }
   ],
   "prices": [],
-  "note": "Automatic collection workflow is installed. First run was executed, but Chizhik denied GitHub Actions requests with HTTP 403. No prices were fabricated. Store-specific adapters for Pyaterochka and Monetka are not connected.",
+  "note": "Audit completed: no confirmed machine-readable source tied to the exact physical store for any of the three chains. No prices are fabricated; basket comparison remains disabled until source, store identity and shelf-price equivalence are verified.",
   "research_checked_at": "2026-12-21",
   "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price.",
   "collection_config": {
@@ -62,5 +62,29 @@
     "failures": 2,
     "store_price_verified": false,
     "message": "Первый автоматический запуск выполнен. Сервер chizhik.club вернул HTTP 403 для robots.txt и sitemap.xml из среды GitHub Actions. Цены не получены; не подставляем вымышленные значения."
+  },
+  "audit": {
+    "checked_at": "2026-12-21",
+    "verdict": "blocked",
+    "verified_price_records": 0,
+    "minimum_test_target_per_store": 20,
+    "stores": {
+      "pyaterochka": {
+        "address": "Рабочая, 104, Арамиль",
+        "status": "no_confirmed_store_specific_automated_source",
+        "delivery_catalog_requires_address": true
+      },
+      "monetka": {
+        "address": "Рабочая, 104, Арамиль",
+        "status": "aramil_delivery_supported_store_specific_price_unverified",
+        "official_site_default_city": "Екатеринбург"
+      },
+      "chizhik": {
+        "address": "Щорса, 55а, Арамиль",
+        "status": "official_app_claims_store_catalog_public_automation_blocked_403",
+        "github_actions_http_status": 403
+      }
+    },
+    "rule": "Do not count online_delivery or online_catalog as shelf_verified/store_app; do not activate unverified prices in basket totals."
   }
 }
