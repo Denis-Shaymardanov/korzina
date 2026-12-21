@@ -1,6 +1,10 @@
 name: Refresh public catalog prices
 
 on:
+  push:
+    paths:
+      - ".github/workflows/refresh-prices.yml"
+      - "scripts/collect_prices.py"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
