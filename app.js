@@ -53,7 +53,7 @@ function renderPlan(){
  });
  const summary=make("div","plan-summary");summary.append(make("span","", "Сумма по минимальным введённым ценам"),make("strong","plan-total",money(total)));root.append(summary);
  const list=make("div","plan-list");
- chosen.forEach(row=>{const line=make("div","plan-line");line.append(make("span","plan-product",row.name),make("span","plan-choice",row.store?row.store.name+" · "+money(row.price)+" · "+({shelf_verified:"ценник проверен",store_app:"приложение магазина",online_delivery:"онлайн-доставка",imported_file:"импорт из CSV",unverified:"источник не проверен"}[row.source]||"источник не проверен"):"Нет цены"));list.append(line)});root.append(list);
+ chosen.forEach(row=>{const line=make("div","plan-line");line.append(make("span","plan-product",row.name),make("span","plan-choice",row.store?row.store.name+" · "+money(row.price)+" · "+({shelf_verified:"ценник проверен",store_app:"приложение магазина",online_delivery:"онлайн-доставка",unverified:"источник не проверен"}[row.source]||"источник не проверен"):"Нет цены"));list.append(line)});root.append(list);
  const selected=[...new Set(chosen.filter(x=>x.store).map(x=>x.index))].sort((a,b)=>a-b);
  if(selected.length){
   const stops=selected.map(i=>STORES[i]),uniqueAddresses=[...new Set(stops.map(s=>s.address+", Россия"))];
