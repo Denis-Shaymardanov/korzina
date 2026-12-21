@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "updated_at": null,
-  "status": "manual-entry-only",
+  "status": "automation-pending",
   "price_record_schema": {
     "product_name": "string",
     "store_id": "pyaterochka | monetka | chizhik",
@@ -37,11 +37,11 @@
       "price_source": "https://chizhik.club/mobile/",
       "source_type": "official_app_store_selection_plus_public_web_catalog_reference",
       "public_catalog": "https://chizhik.club/catalog/",
-      "automation_status": "no_public_documented_store_price_api_verified"
+      "automation_status": "official_app_store_selection_available_no_public_documented_export"
     }
   ],
   "prices": [],
-  "note": "No verified automatic store-specific price adapters are configured. Every price must retain its source and capture time. Online delivery prices must never be labelled as confirmed shelf prices.",
+  "note": "No verified automatic store-specific price adapters are configured yet. Do not populate with delivery prices or infer shelf prices.",
   "research_checked_at": "2026-12-21",
   "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price."
 }
