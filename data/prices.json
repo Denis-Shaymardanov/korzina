@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "updated_at": null,
-  "status": "scheduled-public-catalog-collection",
+  "status": "source-unavailable-or-no-public-product-jsonld",
   "price_record_schema": {
     "product_name": "string",
     "store_id": "pyaterochka | monetka | chizhik",
@@ -52,5 +52,15 @@
     "source": "https://chizhik.club/catalog/",
     "mode": "public product pages only",
     "store_price_verified": false
+  },
+  "collection": {
+    "last_attempt_at": "2026-12-21T18:31:57+00:00",
+    "source": "https://chizhik.club/catalog/",
+    "source_type": "public_product_jsonld",
+    "records_collected": 0,
+    "product_pages_checked": 0,
+    "failures": 0,
+    "store_price_verified": false,
+    "message": "Собраны только публичные каталожные цены Чижика. Они не подтверждают цену в конкретном магазине Арамиля и не используются как цена на полке."
   }
 }
