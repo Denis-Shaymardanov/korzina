@@ -16,10 +16,32 @@
     "notes": "string | null"
   },
   "stores": [
-    {"id":"pyaterochka","name":"Пятёрочка","address":"Рабочая, 104, Арамиль","price_source":"https://5ka.ru/catalog/","source_type":"online_catalog_requires_address"},
-    {"id":"monetka","name":"Монетка","address":"Рабочая, 104, Арамиль","price_source":"https://monetka.ru/","source_type":"online_delivery_catalog_ekaterinburg_only"},
-    {"id":"chizhik","name":"Чижик","address":"Щорса, 55а, Арамиль","price_source":"https://chizhik.club/mobile/","source_type":"official_app_store_selection"}
+    {
+      "id": "pyaterochka",
+      "name": "Пятёрочка",
+      "address": "Рабочая, 104, Арамиль",
+      "price_source": "https://5ka.ru/catalog/",
+      "source_type": "online_catalog_requires_address"
+    },
+    {
+      "id": "monetka",
+      "name": "Монетка",
+      "address": "Рабочая, 104, Арамиль",
+      "price_source": "https://monetka.ru/",
+      "source_type": "online_delivery_catalog_ekaterinburg_only"
+    },
+    {
+      "id": "chizhik",
+      "name": "Чижик",
+      "address": "Щорса, 55а, Арамиль",
+      "price_source": "https://chizhik.club/mobile/",
+      "source_type": "official_app_store_selection_plus_public_web_catalog_reference",
+      "public_catalog": "https://chizhik.club/catalog/",
+      "automation_status": "no_public_documented_store_price_api_verified"
+    }
   ],
   "prices": [],
-  "note": "No verified automatic store-specific price adapters are configured. Every price must retain its source and capture time. Online delivery prices must never be labelled as confirmed shelf prices."
+  "note": "No verified automatic store-specific price adapters are configured. Every price must retain its source and capture time. Online delivery prices must never be labelled as confirmed shelf prices.",
+  "research_checked_at": "2026-12-21",
+  "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price."
 }
