@@ -37,7 +37,7 @@ def discover_sitemaps() -> list[str]:
     found = []
     try:
         robots = fetch(CHIZHIK + "/robots.txt").decode("utf-8", "replace")
-        found.extend(re.findall(r"(?im)^sitemap:\\s*(https?://\\S+)", robots))
+        found.extend(re.findall(r"(?im)^sitemap:\s*(https?://\S+)", robots))
     except Exception as exc:
         print(f"robots.txt unavailable: {exc}")
     if not found:
