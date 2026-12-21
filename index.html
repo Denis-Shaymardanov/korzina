@@ -1,21 +1,77 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#176b50"><meta name="description" content="Сравнение стоимости продуктовой корзины в магазинах Арамиля">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
-<title>Корзина Арамиль</title></head>
-<body><header><div class="wrap"><p class="eyebrow">ПОКУПКИ РЯДОМ</p><h1>Корзина Арамиль</h1><p class="sub">Сравните стоимость своего списка в трёх магазинах.</p></div></header>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b50">
+<meta name="description" content="Корзина Арамиль — независимое сравнение стоимости продуктовой корзины в магазинах города.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Корзина Арамиль — сравнение цен</title>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <p class="eyebrow">НЕЗАВИСИМЫЙ ГОРОДСКОЙ СЕРВИС</p>
+    <h1>Корзина Арамиль</h1>
+    <p class="sub">Одна корзина. Три магазина. Понятно, где выгоднее покупать.</p>
+    <a class="hero-link" href="#basket">Собрать свою корзину <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
 <main class="wrap">
-<section class="notice"><strong>Автоматическая загрузка настроена.</strong> Первый запрос к каталогу Чижика получил HTTP 403, поэтому цены пока не загружены. Сборщик повторяет проверку по расписанию; неподтверждённые цены не попадут в сравнение.</section>
-<section class="panel"><div class="section-head"><div><h2>Моя корзина</h2><p class="muted">Добавьте товары. Цены появятся автоматически после подключения подтверждённых источников для магазинов.</p></div><button id="clearBtn" class="quiet">Очистить</button></div>
-<form id="addForm" class="add-form"><input id="productName" placeholder="Например, молоко 1 л" required maxlength="70"><button class="primary" type="submit">Добавить</button></form><p id="autoPriceStatus" class="muted small" aria-live="polite">Загрузка автоматических цен…</p><div id="items" class="items"></div></section>
-<section class="panel"><h2>Сравнение магазинов</h2><p class="muted">Пустые цены не учитываются. Для честного сравнения полной корзины нужны цены на все товары.</p><div id="stores" class="stores"></div></section>
-<section class="panel"><h2>План покупки и маршрут</h2><p class="muted">Для каждого товара приложение выберет самую низкую из введённых цен и покажет, в какие магазины зайти.</p><div id="plan"></div></section>
-<section class="panel"><h2>Каталоги магазинов</h2><p class="muted">Автоматические источники будут подключаться отдельно для каждой торговой точки. Онлайн-цены без подтверждения конкретного магазина не участвуют в сравнении.</p>
-<div class="source-card"><div><b>Пятёрочка — Рабочая, 104</b><p class="muted small">Нет подтверждённого открытого источника цен выбранной точки.</p></div><a href="https://5ka.ru/catalog/" target="_blank" rel="noopener noreferrer">Официальный каталог ↗</a></div>
-<div class="source-card"><div><b>Монетка — Рабочая, 104</b><p class="muted small">Приложение сети заявляет цены и акции для магазинов; Арамиль есть в списке городов доставки. Привязка цены к Рабочей, 104 ещё не проверена.</p></div><div class="source-links"><a href="https://play.google.com/store/apps/details?id=ru.mntk.dostavka.prod" target="_blank" rel="noopener noreferrer">Приложение сети ↗</a><a href="https://monetka.ru/" target="_blank" rel="noopener noreferrer">Официальный сайт ↗</a></div></div>
-<div class="source-card"><div><b>Чижик — Щорса, 55а</b><p class="muted small">Приложение сети заявляет цены и наличие выбранного магазина, но публичный документированный автоматический доступ не найден.</p></div><a href="https://chizhik.club/mobile/" target="_blank" rel="noopener noreferrer">Официальное приложение ↗</a></div>
-</section>
-<section class="panel"><h2>Адреса магазинов</h2><div class="store-address"><b>Пятёрочка</b><span>Рабочая, 104</span></div><div class="store-address"><b>Монетка</b><span>Рабочая, 104</span></div><div class="store-address"><b>Чижик</b><span>Щорса, 55а</span></div><p class="muted small">Все адреса — Арамиль. Перед поездкой проверьте актуальность адреса и режим работы.</p></section>
-</main><footer class="wrap">Корзина и цены хранятся в этом браузере на вашем устройстве.</footer>
-<script src="./app.js"></script></body></html>
+  <section class="intro">
+    <div><span class="live-dot"></span><strong>Проект в разработке</strong></div>
+    <p>Подключаем официальные источники цен. Сравнение запустится, когда данные будут подтверждены для конкретных магазинов.</p>
+  </section>
+
+  <section class="store-overview" aria-label="Магазины в сравнении">
+    <article class="store-tile"><span class="store-number">01</span><h2>Пятёрочка</h2><p>Рабочая, 104</p><span class="status">Источник уточняется</span></article>
+    <article class="store-tile"><span class="store-number">02</span><h2>Монетка</h2><p>Рабочая, 104</p><span class="status">Источник уточняется</span></article>
+    <article class="store-tile"><span class="store-number">03</span><h2>Чижик</h2><p>Щорса, 55а</p><span class="status">Источник уточняется</span></article>
+  </section>
+
+  <section class="notice" role="status">
+    <strong>Почему пока нет итогов?</strong>
+    <p>Мы не подменяем цены на полке ценами доставки или общими каталогами. Сейчас ни для одной из трёх точек не подтверждён автоматический источник именно магазинных цен. Поэтому в сравнении нет выдуманных сумм.</p>
+  </section>
+
+  <section class="panel" id="basket">
+    <div class="section-head">
+      <div><p class="eyebrow dark">ВАШ СПИСОК ПОКУПОК</p><h2>Моя корзина</h2><p class="muted">Добавьте нужные товары — список сохранится в этом браузере.</p></div>
+      <button id="clearBtn" class="quiet" type="button">Очистить</button>
+    </div>
+    <form id="addForm" class="add-form">
+      <input id="productName" placeholder="Например, молоко 1 л" required maxlength="70" autocomplete="off">
+      <button class="primary" type="submit">Добавить товар</button>
+    </form>
+    <p id="autoPriceStatus" class="muted small" aria-live="polite">Проверяем доступность источников…</p>
+    <div id="items" class="items"></div>
+  </section>
+
+  <section class="panel">
+    <p class="eyebrow dark">КОГДА ДАННЫЕ БУДУТ ПОДТВЕРЖДЕНЫ</p>
+    <h2>Сравнение магазинов</h2>
+    <p class="muted">Покажем стоимость полной корзины, отметим отсутствующие товары и выделим магазин с минимальной суммой. Сейчас расчёт недоступен: подтверждённых цен ещё нет.</p>
+    <div id="stores" class="stores"></div>
+  </section>
+
+  <section class="panel">
+    <h2>План покупки</h2>
+    <p class="muted">Когда появятся проверенные цены, сервис поможет распределить покупки по магазинам и увидеть итоговую сумму.</p>
+    <div id="plan"></div>
+  </section>
+
+  <section class="panel source-panel">
+    <p class="eyebrow dark">ПРИНЦИП ДОСТОВЕРНОСТИ</p>
+    <h2>Откуда берутся цены</h2>
+    <div class="principle"><span class="principle-mark">✓</span><div><b>Конкретный магазин</b><p>У каждой цены должен быть указан источник и адрес торговой точки.</p></div></div>
+    <div class="principle"><span class="principle-mark">✓</span><div><b>Время обновления</b><p>Покажем, когда цена была получена, чтобы не выдавать старые данные за актуальные.</p></div></div>
+    <div class="principle"><span class="principle-mark">✓</span><div><b>Без подмены цен</b><p>Доставка и общие каталоги не считаются подтверждённой ценой на полке.</p></div></div>
+    <p class="source-note">Источники подключения: официальные каналы торговых сетей. Доступ и условия интеграции уточняются.</p>
+  </section>
+  <footer>«Корзина Арамиль» — бесплатный независимый проект для жителей города. Цель — сделать сравнение покупок понятным и проверяемым.</footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
