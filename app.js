@@ -108,7 +108,7 @@ function importCSVFile(file){
    storeCols.forEach((col,i)=>{
     if(col<0)return;
     const raw=(cells[col]||"").trim().replace(/\s/g,"").replace(",",".");
-    if(raw===""||!/^\d+(\\.\d{1,2})?$/.test(raw))return;
+    if(raw===""||!/^\d+(\.\d{1,2})?$/.test(raw))return;
     item.prices[i]=raw;item.priceMeta[i]="imported_file";changed++;
    });
   });
