@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "updated_at": null,
-  "status": "source-unavailable-or-no-public-product-jsonld",
+  "status": "source-blocked-403",
   "price_record_schema": {
     "product_name": "string",
     "store_id": "pyaterochka | monetka | chizhik",
@@ -43,7 +43,7 @@
     }
   ],
   "prices": [],
-  "note": "Scheduled public catalog collection is being installed for Chizhik. Public catalog records are indicative only, not verified prices for the Aramil shelf. Pyaterochka and Monetka store-specific adapters are not connected yet.",
+  "note": "Automatic collection workflow is installed. First run was executed, but Chizhik denied GitHub Actions requests with HTTP 403. No prices were fabricated. Store-specific adapters for Pyaterochka and Monetka are not connected.",
   "research_checked_at": "2026-12-21",
   "sources_note": "Chizhik public web product pages expose reference prices; selected-store availability requires app sign-in. Do not equate public web/delivery price with a verified shelf price.",
   "collection_config": {
@@ -54,13 +54,13 @@
     "store_price_verified": false
   },
   "collection": {
-    "last_attempt_at": "2026-12-21T18:31:57+00:00",
-    "source": "https://chizhik.club/catalog/",
-    "source_type": "public_product_jsonld",
+    "last_attempt_at": "2026-12-21T18:31:22Z",
+    "source": "https://chizhik.club/robots.txt and https://chizhik.club/sitemap.xml",
+    "source_type": "public_catalog_sitemap",
     "records_collected": 0,
     "product_pages_checked": 0,
-    "failures": 0,
+    "failures": 2,
     "store_price_verified": false,
-    "message": "Собраны только публичные каталожные цены Чижика. Они не подтверждают цену в конкретном магазине Арамиля и не используются как цена на полке."
+    "message": "Первый автоматический запуск выполнен. Сервер chizhik.club вернул HTTP 403 для robots.txt и sitemap.xml из среды GitHub Actions. Цены не получены; не подставляем вымышленные значения."
   }
 }
