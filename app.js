@@ -1,10 +1,12 @@
 const STORES=[
- {name:"Пятёрочка",address:"Рабочая, 104, Арамиль"},
- {name:"Монетка",address:"Рабочая, 104, Арамиль"},
- {name:"Чижик",address:"Щорса, 55а, Арамиль"}
+ {id:"pyaterochka",name:"Пятёрочка",address:"Рабочая, 104, Арамиль"},
+ {id:"monetka",name:"Монетка",address:"Рабочая, 104, Арамиль"},
+ {id:"chizhik",name:"Чижик",address:"Щорса, 55а, Арамиль"}
 ];
 const KEY="korzina-aramil-v1";
 let items=[];
+let automaticData={prices:[],updated_at:null,status:"automation-pending"};
+let automaticLoadMessage="Загрузка автоматических цен…";
 try{items=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(items))items=[]}catch{items=[]}
 const money=n=>new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:2}).format(n);
 const validPrice=v=>v!==""&&v!==null&&Number.isFinite(Number(v))&&Number(v)>=0;
@@ -26,11 +28,8 @@ function render(){
   const grid=make("div","price-grid");
   STORES.forEach((store,i)=>{const wrap=make("div","price-field"),label=make("label","",store.name),input=make("input");
    input.type="number";input.min="0";input.step="0.01";input.inputMode="decimal";input.placeholder="Цена ₽";input.value=item.prices[i]??"";input.setAttribute("aria-label",item.name+", "+store.name);
-   const source=make("select","price-source");
-   [["unverified","Источник не проверен"],["imported_file","Импорт из CSV"],["shelf_verified","Проверено по ценнику"],["store_app","Приложение выбранного магазина"],["online_delivery","Онлайн-доставка"]].forEach(([value,title])=>{const option=make("option","",title);option.value=value;source.append(option)});
-   source.value=item.priceMeta[i]||"unverified";
-   input.addEventListener("input",()=>{item.prices[i]=input.value;persist();renderStores();renderPlan()});
-   source.addEventListener("change",()=>{item.priceMeta[i]=source.value;persist();renderPlan()});
+   input.disabled=true;input.placeholder="Нет автоцены";
+   const source=make("p","muted small",item.priceMeta[i]==="shelf_verified"?"Проверено по ценнику":item.priceMeta[i]==="store_app"?"Цена из приложения магазина":"Ожидает автоматического источника");
    wrap.append(label,input,source);grid.append(wrap)});
   el.append(grid);root.append(el);
  });
@@ -71,5 +70,28 @@ function renderPlan(){
 
 document.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("productName"),name=input.value.trim();if(name){addItem(name);input.value="";input.focus()}});
 document.getElementById("clearBtn").addEventListener("click",()=>{if(confirm("Удалить все товары и цены?")){items=[];save()}});
+async function loadAutomaticPrices(){
+ try{
+  const response=await fetch("./data/prices.json?refresh="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  automaticData=await response.json();
+  items.forEach(item=>{
+   item.prices=["","",""];item.priceMeta=["unverified","unverified","unverified"];
+   (automaticData.prices||[]).forEach(record=>{
+    if((record.product_name||"").trim().toLocaleLowerCase("ru")!==item.name.trim().toLocaleLowerCase("ru"))return;
+    const index=STORES.findIndex(store=>store.id===record.store_id);
+    if(index<0||!validPrice(record.price))return;
+    if(record.store_verified!==true||!["shelf_verified","store_app"].includes(record.price_type))return;
+    item.prices[index]=String(record.price);item.priceMeta[index]=record.price_type;
+   });
+  });
+  automaticLoadMessage=automaticData.status==="active"?"Автоматические цены обновлены.": "Автоматические источники для этих магазинов пока не подключены.";
+ }catch(error){automaticLoadMessage="Не удалось обновить автоматические цены: "+error.message}
+ const status=document.getElementById("autoPriceStatus");if(status)status.textContent=automaticLoadMessage;
+ persist();render();
+}
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
+loadAutomaticPrices();
+window.addEventListener("focus",loadAutomaticPrices);
+setInterval(loadAutomaticPrices,30*60*1000);
