@@ -91,7 +91,7 @@ async function loadAutomaticPrices(){
   const count=Number(automaticData.collection?.records_collected||0);
   automaticLoadMessage=count
    ? "Автоматически загружено "+count+" каталожных цен Чижика. Они справочные и не считаются ценами на полке."
-   : "Автоматическая загрузка выполняется по расписанию. Подтверждённых цен выбранных магазинов пока нет.";
+   : (automaticData.collection?.message||"Автоматическая загрузка выполняется по расписанию. Подтверждённых цен выбранных магазинов пока нет.");
  }catch(error){automaticLoadMessage="Не удалось обновить автоматические цены: "+error.message}
  const status=document.getElementById("autoPriceStatus");if(status)status.textContent=automaticLoadMessage;
  persist();render();
